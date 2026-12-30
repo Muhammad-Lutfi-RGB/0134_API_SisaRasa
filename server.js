@@ -2,7 +2,13 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const pool = require('./src/config/db');
+
 const authRoutes = require('./src/routes/authRoutes');
+const userRoutes = require('./src/routes/userRoutes');
+const resepRoutes = require('./src/routes/resepRoutes');
+const adminRoutes = require('./src/routes/adminRoutes');
+const mealPlanRoutes = require('./src/routes/mealPlanRoutes');
+const koleksiRoutes = require('./src/routes/koleksiRoutes');
 
 const app = express();
 
@@ -24,13 +30,16 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/resep', resepRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/mealplan', mealPlanRoutes);
+app.use('/api/koleksi', koleksiRoutes);
 
-// 404 handler
 app.use((req, res) => {
   res.status(404).json({ success: false, message: 'Endpoint tidak ditemukan.' });
 });
 
-// Global error handler
 app.use((err, req, res, next) => {
   console.error('Unhandled error:', err);
   res.status(500).json({ success: false, message: 'Terjadi kesalahan internal server.' });
